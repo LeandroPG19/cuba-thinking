@@ -1,3 +1,17 @@
+> ## ⚠️ Archived — the NLI moved to cuba-memorys
+>
+> This project is no longer developed. Its contradiction detector was the reason to keep
+> it, and that idea now lives in [**cuba-memorys**](https://github.com/LeandroPG19/cuba-memorys)
+> as a local entailment judge for `cuba_faro mode=verify`.
+>
+> It was **not** ported as-is, for two measured reasons:
+>
+> 1. **BART-large-MNLI is English-only.** The corpus cuba-memorys serves is 75% Spanish.
+>    A verifier that silently fails on three memories out of four is worse than none.
+>    The replacement is **mDeBERTa-v3-base-xnli** — 100 languages, same job.
+> 2. **rust-bert pulls in libtorch: 8.1 GB.** cuba-memorys ships a 13 MB binary and runs
+>    the model on the ONNX runtime it already links. ~50 ms per verdict, offline, free.
+
 # 🧠 Cuba-Thinking
 
 **Advanced cognitive reasoning engine for AI agents** — A Model Context Protocol (MCP) server that enhances AI reasoning with a 6-stage cognitive pipeline, 9-layer anti-hallucination, MCTS quality enforcement, 8-signal Process Reward Model (PRM) with Veto Gate, bias detection, metacognitive analysis, persistent thought sessions, Graph-of-Thought topology with Kahn's DP longest path, mode collapse detection, Softmax Gated Attention reward scoring, CUSUM change-point detection, ONNX semantic embeddings (fastembed), NLI contradiction detection (rust-bert), Flesch-Kincaid readability scoring, and cross-MCP memory symbiosis.
